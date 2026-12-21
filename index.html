@@ -13,6 +13,32 @@
   </head>
   <body>
     <div class="particle-field" id="particles" aria-hidden="true"></div>
+    <button class="report-tab" id="open-report" type="button">Report bug</button>
+    <dialog id="report-dialog" aria-labelledby="report-heading">
+      <h2 id="report-heading">Report bug</h2>
+      <form id="bug-form">
+        <label for="discord-name">Your Discord username</label>
+        <input id="discord-name" name="username" required maxlength="80" placeholder="Discord username" />
+        <label for="bug-title">Bug title</label>
+        <input id="bug-title" name="title" required maxlength="100" />
+        <label for="bug-description">Description</label>
+        <textarea id="bug-description" name="description" required maxlength="1500" rows="4" placeholder="Describe the problem. Avoid personal information."></textarea>
+        <fieldset><legend>Problem rating (1 = minor, 5 = severe)</legend>
+          <div class="stars" aria-label="Problem rating">
+            <label><input type="radio" name="rating" value="1" required /> 1 ★</label>
+            <label><input type="radio" name="rating" value="2" /> 2 ★</label>
+            <label><input type="radio" name="rating" value="3" /> 3 ★</label>
+            <label><input type="radio" name="rating" value="4" /> 4 ★</label>
+            <label><input type="radio" name="rating" value="5" /> 5 ★</label>
+          </div>
+        </fieldset>
+        <label for="screenshot">Screenshot (optional, PNG or JPEG, max 2 MB)</label>
+        <input id="screenshot" name="screenshot" type="file" accept="image/png,image/jpeg" />
+        <button type="submit">Send report</button>
+        <button type="button" id="close-report">Close</button>
+        <p id="bug-status" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
     <main class="page-shell">
       <section class="profile-card" aria-labelledby="profile-name">
         <div class="glow glow-one" aria-hidden="true"></div>
@@ -67,16 +93,6 @@
             </details>
           </div>
         </nav>
-
-        <details class="bug-panel">
-          <summary>Report a bug</summary>
-          <form id="bug-form">
-            <label for="bug-description">What went wrong?</label>
-            <textarea id="bug-description" name="description" required maxlength="1500" rows="4" placeholder="Describe the problem. Please don't include personal information."></textarea>
-            <button type="submit">Send report</button>
-            <p id="bug-status" role="status" aria-live="polite"></p>
-          </form>
-        </details>
 
         <p class="footer-note">Made with <span aria-label="love">♥</span> · <span id="year"></span></p>
       </section>
